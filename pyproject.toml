@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antibiotic-timing-advisor"
+version = "0.1.0"
+description = "围手术期抗生素给药时机CDS - 将HIS手术排班与药房发药记录关联，检测切皮前抗生素给药时机偏差"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Xunhuan Medical CC"}
+]
+keywords = ["medical", "healthcare", "antibiotic", "surgery", "his", "clinical-decision-support"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "sqlalchemy>=2.0.0",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0",
+    "openai>=1.0.0",
+    "anthropic>=0.18.0",
+    "jinja2>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+]
+postgres = [
+    "psycopg2-binary>=2.9.0",
+]
+
+[project.scripts]
+antibiotic-advisor = "cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/xunhuan-med/antibiotic-timing-advisor"
+Repository = "https://github.com/xunhuan-med/antibiotic-timing-advisor"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["tests", "scripts"]
+
+[tool.setuptools.package-data]
+antibiotic_timing_advisor = ["data/*.csv", "templates/*.html", "*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = ["F401", "B011"]

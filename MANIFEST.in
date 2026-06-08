@@ -1,0 +1,17 @@
+include README.md
+include LICENSE
+include requirements.txt
+include pyproject.toml
+include setup.py
+include buymeacoffee.png
+
+recursive-include data *.csv
+recursive-include templates *.html
+recursive-include src *.py
+
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude .pytest_cache
+global-exclude .ruff_cache
+global-exclude *.db
+global-exclude *.log

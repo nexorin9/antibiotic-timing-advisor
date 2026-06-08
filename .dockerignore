@@ -1,0 +1,64 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# 测试
+.pytest_cache/
+.coverage
+coverage/
+*.cover
+
+# 虚拟环境
+venv/
+.venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 数据库
+*.db
+*.db-journal
+
+# 日志
+logs/
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+
+# Docker 相关文件（防止递归构建）
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 构建产物
+dist/
+build/
+*.egg-info/
+target/
+
+# 提醒目录
+reminders/
+
+# 环境文件
+.env
+.env.local
+.env.*.local
+
+# 缓存
+.ruff_cache/
+.mypy_cache/
+.pytype/
+
+# CSV 数据文件（运行时生成）
+data/*.csv
+!data/*.example.csv

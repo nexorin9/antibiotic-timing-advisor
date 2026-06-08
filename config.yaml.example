@@ -1,0 +1,80 @@
+# Antibiotic-Timing-Advisor 配置文件
+# 配置文件路径：config.yaml（由 config.yaml.example 复制重命名）
+
+# 数据源配置
+data_sources:
+  # HIS 手术数据文件路径（相对于项目根目录或绝对路径）
+  his_path: data/his_surgeries.csv
+
+  # 药房发药数据文件路径
+  pharmacy_path: data/pharmacy_records.csv
+
+  # 数据文件目录（默认查找 CSV 文件的目录）
+  data_dir: data
+
+# 数据库配置
+database:
+  # 数据库连接方式：
+  # - SQLite: path: antibiotic_timing_advisor.db
+  # - PostgreSQL: connection_url: postgresql://user:pass@host:5432/dbname
+  # 连接 URL 优先级高于 path（如果设置了 connection_url 则使用它）
+  path: antibiotic_timing_advisor.db
+
+  # PostgreSQL 连接字符串（覆盖 path）
+  # 格式: postgresql://用户名:密码@主机:端口/数据库名
+  # 示例: postgresql://antibiotic_user:antibiotic_pass@localhost:5432/antibiotic_advisor
+  connection_url: ""
+
+  # 是否打印 SQL 语句（调试用）
+  # 可选值: true, false
+  echo: false
+
+# LLM 配置
+llm:
+  # OpenAI API Key（优先级高于 Anthropic）
+  # 推荐使用环境变量 OPENAI_API_KEY 替代
+  api_key: ""
+
+  # Anthropic API Key
+  # 推荐使用环境变量 ANTHROPIC_API_KEY 替代
+  api_key_anthropic: ""
+
+  # 模型名称
+  # OpenAI: gpt-4o, gpt-4o-mini, gpt-4-turbo, gpt-3.5-turbo
+  # Anthropic: claude-3-5-sonnet-latest, claude-3-opus-latest, claude-3-haiku-latest
+  model: gpt-4o-mini
+
+  # 生成温度（0-2，越高越随机）
+  temperature: 0.7
+
+  # 最大生成的 token 数
+  max_tokens: 300
+
+# 偏差检测阈值
+thresholds:
+  # 过早阈值（分钟）
+  # 切皮前给药时间 < 此值视为"过早"
+  early_minutes: 30
+
+  # 过晚阈值（分钟）
+  # 切皮前给药时间 > 此值视为"过晚"
+  late_minutes: 60
+
+  # 数据关联时间窗口（小时）
+  # 手术时间前后此时间范围内的发药记录视为关联候选
+  time_window_hours: 2
+
+# 日志配置
+logging:
+  # 日志级别
+  # 可选值: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+
+  # 日志文件目录
+  log_dir: logs
+
+  # 单个日志文件最大字节数
+  max_bytes: 10485760  # 10MB
+
+  # 保留的日志文件备份数量
+  backup_count: 5

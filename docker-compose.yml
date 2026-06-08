@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: antibiotic_advisor_postgres
+    environment:
+      POSTGRES_DB: antibiotic_advisor
+      POSTGRES_USER: antibiotic_user
+      POSTGRES_PASSWORD: antibiotic_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U antibiotic_user -d antibiotic_advisor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: antibiotic_advisor_app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://antibiotic_user:antibiotic_pass@postgres:5432/antibiotic_advisor
+      DATA_DIR: /app/data
+      LOG_DIR: /app/logs
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: >
+      sh -c "
+        python -m cli load-his --his-path data/mock_his_surgeries.csv &&
+        python -m cli load-pharmacy --pharmacy-path data/mock_pharmacy_records.csv &&
+        python -m cli run
+      "
+
+volumes:
+  postgres_data:
